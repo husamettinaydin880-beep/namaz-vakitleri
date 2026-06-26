@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Namaz Vakitleri – Hüsamettin Aydın</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1c12'/%3E%3Ccircle cx='90' cy='44' r='18' fill='%23f0d08a' opacity='.95'/%3E%3Ccircle cx='97' cy='41' r='15' fill='%230d2a1a'/%3E%3Cpolygon points='72,32 74,38 80,38 75,42 77,48 72,44 67,48 69,42 64,38 70,38' fill='%23f0d08a' opacity='.95'/%3E%3Crect x='62' y='95' width='56' height='55' fill='%231a6b4a'/%3E%3Cellipse cx='90' cy='95' rx='28' ry='14' fill='%231a6b4a'/%3E%3Crect x='52' y='78' width='8' height='72' fill='%231a6b4a'/%3E%3Crect x='48' y='90' width='16' height='3' rx='1' fill='%231a6b4a'/%3E%3Cpolygon points='56,78 62,78 59,68' fill='%231a6b4a'/%3E%3Ccircle cx='59' cy='67' r='2' fill='%23c8963a'/%3E%3Cline x1='59' y1='62' x2='59' y2='67' stroke='%23c8963a' stroke-width='1.5'/%3E%3Crect x='120' y='78' width='8' height='72' fill='%231a6b4a'/%3E%3Crect x='116' y='90' width='16' height='3' rx='1' fill='%231a6b4a'/%3E%3Cpolygon points='124,78 130,78 127,68' fill='%231a6b4a'/%3E%3Ccircle cx='127' cy='67' r='2' fill='%23c8963a'/%3E%3Cline x1='127' y1='62' x2='127' y2='67' stroke='%23c8963a' stroke-width='1.5'/%3E%3Cline x1='90' y1='80' x2='90' y2='87' stroke='%23c8963a' stroke-width='1.5'/%3E%3Ccircle cx='90' cy='88' r='2' fill='%23c8963a'/%3E%3Crect x='0' y='148' width='180' height='32' fill='%230a1f10'/%3E%3C/svg%3E"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1c12'/%3E%3Ccircle cx='22' cy='8' r='4' fill='%23f0d08a'/%3E%3Ccircle cx='24' cy='7' r='3.4' fill='%230d2a1a'/%3E%3Crect x='8' y='16' width='16' height='14' fill='%231a6b4a'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='4' fill='%231a6b4a'/%3E%3Crect x='5' y='10' width='3' height='20' fill='%231a6b4a'/%3E%3Crect x='24' y='10' width='3' height='20' fill='%231a6b4a'/%3E%3Cline x1='16' y1='12' x2='16' y2='15' stroke='%23c8963a' stroke-width='1'/%3E%3C/svg%3E"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Namaz"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --emerald:#1a6b4a;--gold:#c8963a;--gold-lt:#f0d08a;--gold-dim:#c8963a40;
+  --night:#0b1c12;--dark:#112218;--mid:#192f22;
+  --surface:#1e3429;--surface2:#243d30;--border:#2d5040;
+  --text:#e8f0eb;--muted:#7aad90;--muted2:#5a8a6e;
+  --radius:14px;--radius-sm:8px;--shadow:0 6px 32px #00000070;
+  --transition:.22s cubic-bezier(.4,0,.2,1);
+}
+html{height:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:var(--night);color:var(--text);min-height:100%;display:flex;justify-content:center;padding-bottom:64px}
+.app{width:100%;max-width:480px;position:relative}
+
+.cover{width:100%;display:block}
+
+.header{background:linear-gradient(160deg,#1e4a32 0%,var(--dark) 100%);padding:22px 20px 0;border-bottom:1px solid var(--border)}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.bismillah{font-family:'Amiri',serif;font-size:28px;color:var(--gold-lt);line-height:1}
+.user-name{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+.header-meta{font-size:11.5px;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sep{opacity:.35}
+.hijri-badge{background:var(--gold-dim);color:var(--gold-lt);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.3px}
+
+.city-tabs{display:flex;gap:2px}
+.city-tab{flex:1;background:none;border:none;padding:11px 0;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:color var(--transition),border-color var(--transition)}
+.city-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.city-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.next-prayer-banner{background:linear-gradient(135deg,var(--dark) 0%,var(--mid) 100%);border:1px solid #c8963a28;margin:16px 14px;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.next-prayer-banner::after{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#c8963a10 0%,transparent 70%);pointer-events:none}
+.next-inner{display:grid;grid-template-columns:1fr auto;row-gap:3px;column-gap:12px;align-items:center}
+.next-label{font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted2);grid-column:1;grid-row:1}
+.next-name{font-family:'Amiri',serif;font-size:22px;color:var(--gold);grid-column:1;grid-row:2;line-height:1.2}
+.next-countdown{font-size:28px;font-weight:300;color:var(--text);letter-spacing:-1.5px;grid-column:2;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums}
+.next-time-row{grid-column:1/3;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.next-time{font-size:11px;color:var(--muted);white-space:nowrap}
+.progress-bar-wrap{flex:1;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--emerald),var(--gold));width:0%;transition:width 1s linear}
+.next-pct{font-size:10px;color:var(--muted2);white-space:nowrap}
+
+.prayer-grid{display:flex;flex-direction:column;gap:7px;padding:0 14px}
+.prayer-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;transition:background var(--transition),border-color var(--transition),opacity var(--transition)}
+.prayer-card.active-prayer{background:linear-gradient(135deg,#c8963a14 0%,var(--surface) 100%);border-color:#c8963a55}
+.prayer-card.active-prayer::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),#b07820);border-radius:3px 0 0 3px}
+.prayer-card.skipped{opacity:.32}
+.prayer-icon{width:38px;height:38px;border-radius:50%;background:var(--mid);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border)}
+.prayer-card.active-prayer .prayer-icon{background:#c8963a18;border-color:#c8963a40}
+.prayer-info{flex:1;min-width:0}
+.prayer-name{font-family:'Amiri',serif;font-size:17px;color:var(--text);line-height:1.2}
+.prayer-name-tr{font-size:10.5px;color:var(--muted2);margin-top:1px;letter-spacing:.3px}
+.prayer-right{text-align:right;flex-shrink:0}
+.prayer-time{font-size:20px;font-weight:300;color:var(--text);letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1}
+.prayer-card.active-prayer .prayer-time{color:var(--gold);font-weight:500}
+.alarm-badge{display:inline-block;font-size:9.5px;background:var(--emerald);color:var(--gold-lt);padding:2px 7px;border-radius:20px;font-weight:600;margin-top:4px}
+.no-alarm-badge{font-size:9.5px;color:var(--muted2);opacity:.5;margin-top:4px;display:inline-block}
+.now-pill{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);background:#c8963a20;border:1px solid #c8963a40;padding:2px 7px;border-radius:20px;margin-top:4px;display:inline-block}
+
+.section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2);padding:16px 14px 8px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.info-strip{margin:8px 14px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;display:flex;gap:0}
+.info-item{flex:1;text-align:center}
+.info-item+.info-item{border-left:1px solid var(--border)}
+.info-val{font-size:16px;font-weight:600;color:var(--gold-lt);font-variant-numeric:tabular-nums}
+.info-lbl{font-size:10px;color:var(--muted2);margin-top:2px}
+
+.alarm-section{margin:0 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.alarm-title{font-size:12px;font-weight:600;margin-bottom:6px}
+.alarm-status-text{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:8px;min-height:17px}
+.alarm-btn{background:linear-gradient(135deg,var(--emerald),#145538);color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 16px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:none;transition:opacity var(--transition)}
+.alarm-btn:hover{opacity:.85}
+.alarm-btn.show{display:inline-block}
+
+.footer{padding:18px 20px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.footer-note{font-size:11px;color:var(--muted);opacity:.5;line-height:1.7}
+.update-row{display:flex;align-items:center;gap:10px}
+.update-time{font-size:10px;color:var(--muted2);opacity:.45}
+.refresh-btn{display:flex;align-items:center;gap:5px;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 12px;font-size:11.5px;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:border-color var(--transition),color var(--transition)}
+.refresh-btn:hover{border-color:var(--gold);color:var(--gold)}
+.refresh-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.refresh-spinning svg{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.loading-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);height:65px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 18px;font-size:12.5px;color:var(--text);box-shadow:var(--shadow);opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:400px){.bismillah{font-size:24px}.next-countdown{font-size:23px}.next-name{font-size:19px}.prayer-time{font-size:18px}.prayer-icon{width:34px;height:34px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<svg class="cover" viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#0a2a1a"/><stop offset="60%" stop-color="#061510"/><stop offset="100%" stop-color="#030c08"/></radialGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f0d08a" stop-opacity=".22"/><stop offset="100%" stop-color="#f0d08a" stop-opacity="0"/></radialGradient>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="silGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a6b4a"/><stop offset="100%" stop-color="#0d2a1a"/></linearGradient>
+    <linearGradient id="horizGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8963a" stop-opacity=".16"/><stop offset="100%" stop-color="#c8963a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="480" height="220" fill="url(#sky)"/>
+  <g fill="#f0d08a" opacity=".8" filter="url(#blur2)">
+    <circle cx="30" cy="18" r="0.8"/><circle cx="72" cy="9" r="1.1"/><circle cx="110" cy="25" r="0.7"/>
+    <circle cx="155" cy="12" r="1.2"/><circle cx="190" cy="30" r="0.6"/><circle cx="220" cy="8" r="0.9"/>
+    <circle cx="260" cy="20" r="1.1"/><circle cx="295" cy="6" r="0.7"/><circle cx="330" cy="28" r="1.0"/>
+    <circle cx="370" cy="14" r="0.8"/><circle cx="410" cy="22" r="1.3"/><circle cx="450" cy="10" r="0.9"/>
+    <circle cx="48" cy="42" r="0.7"/><circle cx="88" cy="55" r="0.5"/><circle cx="135" cy="48" r="0.8"/>
+    <circle cx="175" cy="60" r="0.6"/><circle cx="240" cy="45" r="0.7"/><circle cx="310" cy="52" r="0.9"/>
+    <circle cx="355" cy="40" r="0.5"/><circle cx="438" cy="46" r="0.6"/>
+  </g>
+  <rect x="0" y="130" width="480" height="90" fill="url(#horizGlow)"/>
+  <ellipse cx="390" cy="42" rx="42" ry="42" fill="url(#moonGlow)" filter="url(#blur6)"/>
+  <g filter="url(#glow3)"><circle cx="390" cy="42" r="22" fill="#f0d08a" opacity=".95"/><circle cx="400" cy="38" r="19" fill="#0a2318"/></g>
+  <g transform="translate(368,28)" fill="#f0d08a" filter="url(#glow3)"><polygon points="6,0 7.5,4.5 12,4.5 8.5,7.2 9.8,12 6,9 2.2,12 3.5,7.2 0,4.5 4.5,4.5" opacity=".95"/></g>
+  <ellipse cx="240" cy="148" rx="180" ry="12" fill="#c8963a" opacity=".07" filter="url(#blur6)"/>
+  <line x1="0" y1="150" x2="480" y2="150" stroke="#c8963a" stroke-width=".5" opacity=".25"/>
+  <rect x="160" y="108" width="160" height="42" fill="url(#silGrad)"/>
+  <ellipse cx="240" cy="108" rx="46" ry="22" fill="url(#silGrad)"/>
+  <rect x="194" y="97" width="92" height="12" fill="url(#silGrad)"/>
+  <ellipse cx="185" cy="115" rx="24" ry="11" fill="url(#silGrad)"/>
+  <rect x="161" y="108" width="48" height="6" fill="url(#silGrad)"/>
+  <ellipse cx="295" cy="115" rx="24" ry="11" fill="url(#silGrad)"/>
+  <rect x="271" y="108" width="48" height="6" fill="url(#silGrad)"/>
+  <rect x="150" y="55" width="14" height="95" fill="url(#silGrad)"/>
+  <rect x="146" y="78" width="22" height="4" rx="1" fill="url(#silGrad)"/>
+  <polygon points="157,55 163,55 160,42" fill="url(#silGrad)"/>
+  <circle cx="160" cy="41" r="2" fill="#c8963a"/>
+  <line x1="160" y1="34" x2="160" y2="41" stroke="#c8963a" stroke-width="1.2"/>
+  <rect x="316" y="55" width="14" height="95" fill="url(#silGrad)"/>
+  <rect x="312" y="78" width="22" height="4" rx="1" fill="url(#silGrad)"/>
+  <polygon points="323,55 329,55 326,42" fill="url(#silGrad)"/>
+  <circle cx="326" cy="41" r="2" fill="#c8963a"/>
+  <line x1="326" y1="34" x2="326" y2="41" stroke="#c8963a" stroke-width="1.2"/>
+  <line x1="240" y1="75" x2="240" y2="86" stroke="#c8963a" stroke-width="1.5"/>
+  <polygon points="236,80 244,80 240,70" fill="#c8963a" opacity=".9"/>
+  <circle cx="240" cy="86" r="2.5" fill="#c8963a"/>
+  <path d="M210,150 Q210,138 220,138 Q230,138 230,150 Z" fill="#0d2a1a"/>
+  <path d="M235,150 Q235,135 240,135 Q245,135 245,150 Z" fill="#0d2a1a"/>
+  <path d="M250,150 Q250,138 260,138 Q270,138 270,150 Z" fill="#0d2a1a"/>
+  <rect x="0" y="149" width="480" height="71" fill="#0a2318"/>
+  <g opacity=".1" fill="none" stroke="#c8963a" stroke-width=".5">
+    <line x1="0" y1="162" x2="480" y2="162"/><line x1="0" y1="174" x2="480" y2="174"/>
+    <line x1="0" y1="186" x2="480" y2="186"/><line x1="0" y1="198" x2="480" y2="198"/>
+  </g>
+  <g opacity=".14" transform="translate(0,300) scale(1,-1)">
+    <rect x="160" y="108" width="160" height="42" fill="#1a6b4a"/>
+    <ellipse cx="240" cy="108" rx="46" ry="22" fill="#1a6b4a"/>
+    <rect x="150" y="55" width="14" height="95" fill="#1a6b4a"/>
+    <rect x="316" y="55" width="14" height="95" fill="#1a6b4a"/>
+  </g>
+  <text x="240" y="194" text-anchor="middle" font-family="'Amiri', serif" font-size="15" fill="#c8963a" opacity=".6" letter-spacing="2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</text>
+</svg>
+
+<header class="header">
+  <div class="header-top">
+    <div class="bismillah">&#xFDFD;</div>
+    <div class="user-name">Hüsamettin Aydın</div>
+  </div>
+  <div class="header-meta">
+    <span id="current-date"></span>
+    <span class="sep">·</span>
+    <span class="hijri-badge" id="hijri-date"></span>
+  </div>
+  <div class="city-tabs">
+    <button class="city-tab active" data-city="kandira">🕌 Kandıra</button>
+    <button class="city-tab" data-city="gebze">🕌 Gebze</button>
+  </div>
+</header>
+
+<div class="next-prayer-banner">
+  <div class="next-inner">
+    <div class="next-label">Sıradaki Vakit</div>
+    <div class="next-name" id="next-prayer-name">–</div>
+    <div class="next-countdown" id="next-countdown">–:–:–</div>
+  </div>
+  <div class="next-time-row">
+    <div class="next-time" id="next-prayer-time">–</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="next-pct" id="next-pct">–%</div>
+  </div>
+</div>
+
+<div class="section-label">Günün Vakitleri</div>
+<main class="prayer-grid" id="prayer-grid"></main>
+
+<div class="info-strip" id="info-strip" style="display:none">
+  <div class="info-item">
+    <div class="info-val" id="info-imsak">–</div>
+    <div class="info-lbl">İmsak</div>
+  </div>
+  <div class="info-item">
+    <div class="info-val" id="info-iftar">–</div>
+    <div class="info-lbl">İftar (Akşam)</div>
+  </div>
+  <div class="info-item">
+    <div class="info-val" id="info-remain">–</div>
+    <div class="info-lbl">Vakite Kalan</div>
+  </div>
+</div>
+
+<div class="section-label">Alarm</div>
+<div class="alarm-section">
+  <div class="alarm-title">⏰ Bildirim Durumu</div>
+  <div id="alarm-status" class="alarm-status-text">Kontrol ediliyor…</div>
+  <button class="alarm-btn" id="enable-alarm-btn">🔔 Bildirimlere İzin Ver</button>
+</div>
+
+<footer class="footer">
+  <div class="update-row">
+    <div class="update-time" id="update-time"></div>
+    <button class="refresh-btn" id="refresh-btn" title="Vakitleri yenile">
+      <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Yenile
+    </button>
+  </div>
+  <div class="footer-note">Vakitler <strong>Diyanet İşleri Başkanlığı</strong> resmi API'sinden (ezanvakti.emushaf.net) alınmaktadır.</div>
+  <div class="footer-note" style="opacity:.35;margin-top:2px">Her gece yarısı otomatik yenilenir · İmsak ve Sabah için alarm kurulmaz.</div>
+</footer>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CITIES = {
+  kandira:{ label:'Kandıra', diyanetKod:'9541' },
+  gebze:  { label:'Gebze',   diyanetKod:'9538' },
+};
+const PRAYERS = [
+  { key:'imsak',  icon:'🌑', arabic:'الإمساك', tr:'İmsak',  alarm:false },
+  { key:'sabah',  icon:'🌅', arabic:'الصبح',   tr:'Sabah',  alarm:false },
+  { key:'gunes',  icon:'☀️', arabic:'الشروق',  tr:'Güneş',  alarm:true  },
+  { key:'ogle',   icon:'🕛', arabic:'الظهر',   tr:'Öğle',   alarm:true  },
+  { key:'ikindi', icon:'🌤️', arabic:'العصر',   tr:'İkindi', alarm:true  },
+  { key:'aksam',  icon:'🌇', arabic:'المغرب',  tr:'Akşam',  alarm:true  },
+  { key:'yatsi',  icon:'🌙', arabic:'العشاء',  tr:'Yatsı',  alarm:true  },
+];
+
+let activeCity = 'kandira';
+let todayTimes = {};
+let scheduledAlarms = [];
+let countdownInterval = null;
+let notifPerm = (typeof Notification !== 'undefined') ? Notification.permission : 'denied';
+const $ = id => document.getElementById(id);
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderDate();
+  renderSkeleton();
+  setupTabs();
+  setupAlarmBtn();
+  setupRefreshBtn();
+  loadCity(activeCity);
+  scheduleNextDayRefresh();
+});
+
+function renderDate(){
+  const now = new Date();
+  $('current-date').textContent = now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  try{
+    $('hijri-date').textContent = new Intl.DateTimeFormat('tr-TN-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now);
+  }catch(_){ $('hijri-date').textContent=''; }
+}
+
+function setupTabs(){
+  document.querySelectorAll('.city-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.city-tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCity = btn.dataset.city;
+      clearScheduledAlarms();
+      renderSkeleton();
+      loadCity(activeCity);
+    });
+  });
+}
+
+function setupRefreshBtn(){
+  $('refresh-btn').addEventListener('click', async()=>{
+    const btn = $('refresh-btn');
+    btn.classList.add('refresh-spinning');
+    localStorage.removeItem(`namaz_${activeCity}_${todayString()}`);
+    renderSkeleton();
+    await loadCity(activeCity);
+    btn.classList.remove('refresh-spinning');
+    showToast('✅ Vakitler güncellendi');
+  });
+}
+
+function renderSkeleton(){
+  $('prayer-grid').innerHTML = PRAYERS.map(()=>`<div class="loading-card"></div>`).join('');
+  $('next-prayer-name').textContent='–';
+  $('next-countdown').textContent='–:–:–';
+  $('next-prayer-time').textContent='–';
+}
+
+async function loadCity(cityKey){
+  const city = CITIES[cityKey];
+  const cacheKey = `namaz_${cityKey}_${todayString()}`;
+  const cached = localStorage.getItem(cacheKey);
+  if(cached){ todayTimes=JSON.parse(cached); onTimesLoaded(); return; }
+  try{
+    const times = await fetchDiyanet(city);
+    todayTimes = times;
+    localStorage.setItem(cacheKey, JSON.stringify(times));
+    onTimesLoaded();
+  }catch(e){
+    console.warn('Diyanet API başarısız, Aladhan yedek API deneniyor:', e);
+    try{
+      const times = await fetchAladhanFallback(city);
+      todayTimes = times;
+      localStorage.setItem(cacheKey, JSON.stringify(times));
+      onTimesLoaded();
+      showToast('⚠️ Yedek API kullanıldı (Aladhan)');
+    }catch(e2){ console.error(e2); renderError(); }
+  }
+}
+
+/* Yedek: Aladhan API (Diyanet method=13) */
+async function fetchAladhanFallback(city){
+  const COORDS = { kandira:{lat:41.0733,lng:30.1467}, gebze:{lat:40.7967,lng:29.4306} };
+  const c = COORDS[Object.keys(CITIES).find(k=>CITIES[k]===city)] ?? {lat:41.0733,lng:30.1467};
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${d.getFullYear()}?latitude=${c.lat}&longitude=${c.lng}&method=13&school=1`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('Aladhan API hatası');
+  const data = await res.json();
+  const t = data.data.timings;
+  const fmt = s => (s||'').split(' ')[0].substring(0,5);
+  return { imsak:fmt(t.Imsak), sabah:fmt(t.Fajr), gunes:fmt(t.Sunrise), ogle:fmt(t.Dhuhr), ikindi:fmt(t.Asr), aksam:fmt(t.Maghrib), yatsi:fmt(t.Isha) };
+}
+
+async function fetchDiyanet(city){
+  /* ezanvakti.emushaf.net — Diyanet İşleri Başkanlığı resmi verilerini proxy eder */
+  const url = `https://ezanvakti.emushaf.net/vakitler/${city.diyanetKod}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('Diyanet API hatası: ' + res.status);
+  const data = await res.json();
+  /* Bugünün verisini bul */
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2,'0');
+  const mm = String(today.getMonth()+1).padStart(2,'0');
+  const yyyy = today.getFullYear();
+  const todayStr = `${dd}.${mm}.${yyyy}`;
+  const entry = Array.isArray(data) ? data.find(d => d.MiladiTarihKisa === todayStr) : null;
+  if(!entry) throw new Error('Bugünün vakti bulunamadı: ' + todayStr);
+  const fmt = s => (s||'').substring(0,5);
+  return {
+    imsak:  fmt(entry.Imsak),
+    sabah:  fmt(entry.Sabah),
+    gunes:  fmt(entry.Gunes),
+    ogle:   fmt(entry.Ogle),
+    ikindi: fmt(entry.Ikindi),
+    aksam:  fmt(entry.Aksam),
+    yatsi:  fmt(entry.Yatsi),
+  };
+}
+
+function todayString(){ const d=new Date(); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }
+
+function onTimesLoaded(){
+  const now = new Date();
+  renderCards(now);
+  updateNextPrayer(now);
+  updateInfoStrip(now);
+  scheduleAlarms();
+  startCountdown();
+  $('update-time').textContent = `Son güncelleme: ${now.toLocaleTimeString('tr-TR')}`;
+}
+
+function timeToMin(ts){
+  if(!ts||ts==='–') return null;
+  const [h,m]=ts.split(':').map(Number); return h*60+m;
+}
+
+function renderCards(now){
+  const curMin = now.getHours()*60+now.getMinutes();
+  $('prayer-grid').innerHTML = PRAYERS.map(p=>{
+    const ts = todayTimes[p.key]??'–';
+    const pMin = timeToMin(ts);
+    const past = pMin!==null && pMin<curMin;
+    const active = isCurrentPrayer(p.key, curMin);
+    let badge='';
+    if(active) badge=`<span class="now-pill">ŞU AN</span>`;
+    else if(p.alarm) badge=`<span class="alarm-badge">⏰ 20 dk önce</span>`;
+    else badge=`<span class="no-alarm-badge">alarm yok</span>`;
+    return `<div class="prayer-card ${active?'active-prayer':''} ${past&&!active?'skipped':''}" data-key="${p.key}">
+      <div class="prayer-icon">${p.icon}</div>
+      <div class="prayer-info"><div class="prayer-name">${p.arabic}</div><div class="prayer-name-tr">${p.tr}</div></div>
+      <div class="prayer-right"><div class="prayer-time">${ts}</div>${badge}</div>
+    </div>`;
+  }).join('');
+}
+
+function isCurrentPrayer(key, curMin){
+  const keys = PRAYERS.map(p=>p.key);
+  const idx = keys.indexOf(key);
+  if(idx===-1) return false;
+  const pMin = timeToMin(todayTimes[key]??'00:00');
+  if(pMin===null||curMin<pMin) return false;
+  const nk = keys[idx+1];
+  let nMin = 1440;
+  if(nk&&todayTimes[nk]){ nMin=timeToMin(todayTimes[nk])??1440; }
+  return curMin<nMin;
+}
+
+function updateInfoStrip(now){
+  const strip=$('info-strip');
+  if(!todayTimes.imsak||!todayTimes.aksam){ strip.style.display='none'; return; }
+  strip.style.display='flex';
+  $('info-imsak').textContent=todayTimes.imsak;
+  $('info-iftar').textContent=todayTimes.aksam;
+  const curMin=now.getHours()*60+now.getMinutes();
+  let minLeft=null;
+  for(const p of PRAYERS){ const pm=timeToMin(todayTimes[p.key]); if(pm!==null&&pm>curMin){ minLeft=pm-curMin; break; } }
+  if(minLeft!==null){ const h=Math.floor(minLeft/60),m=minLeft%60; $('info-remain').textContent=h>0?`${h}s ${m}d`:`${m}d`; }
+  else $('info-remain').textContent='–';
+}
+
+function updateNextPrayer(now){
+  const curMin = now.getHours()*60+now.getMinutes();
+  let next=null, prevMin=0;
+  for(const p of PRAYERS){ const pm=timeToMin(todayTimes[p.key]); if(pm!==null&&pm<=curMin) prevMin=pm; }
+  for(const p of PRAYERS){ const pm=timeToMin(todayTimes[p.key]); if(pm!==null&&pm>curMin){ next={...p,timeStr:todayTimes[p.key],totalMin:pm}; break; } }
+  if(!next){
+    $('next-prayer-name').textContent='İmsak (Yarın)';
+    $('next-prayer-time').textContent=(todayTimes.imsak??'–')+' · '+CITIES[activeCity].label;
+    $('next-countdown').textContent='–:–:–';
+    $('progress-bar').style.width='100%'; $('next-pct').textContent='100%';
+    window._nextMin=null; return;
+  }
+  $('next-prayer-name').textContent=`${next.arabic} · ${next.tr}`;
+  $('next-prayer-time').textContent=`${next.timeStr} · ${CITIES[activeCity].label}`;
+  const rem=next.totalMin-curMin;
+  $('next-countdown').textContent=fmtCountdown(rem*60-now.getSeconds());
+  window._nextMin=next.totalMin;
+  const span=next.totalMin-prevMin;
+  const pct=span>0?Math.min(100,Math.round((curMin-prevMin)/span*100)):0;
+  $('progress-bar').style.width=pct+'%'; $('next-pct').textContent=pct+'%';
+}
+
+function fmtCountdown(s){
+  if(s<=0) return '00:00:00';
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  return [h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');
+}
+
+function startCountdown(){
+  if(countdownInterval) clearInterval(countdownInterval);
+  countdownInterval=setInterval(()=>{
+    const now=new Date();
+    const curMin=now.getHours()*60+now.getMinutes();
+    if(window._nextMin!==null){
+      const rem=window._nextMin-curMin;
+      $('next-countdown').textContent=fmtCountdown(rem*60-now.getSeconds());
+    }
+    if(now.getSeconds()===0){ renderCards(now); updateNextPrayer(now); updateInfoStrip(now); }
+  },1000);
+}
+
+function setupAlarmBtn(){
+  $('enable-alarm-btn').addEventListener('click',async()=>{
+    notifPerm=await Notification.requestPermission();
+    updateAlarmStatus();
+    if(notifPerm==='granted'){ clearScheduledAlarms(); scheduleAlarms(); }
+  });
+  updateAlarmStatus();
+}
+
+function updateAlarmStatus(){
+  const s=$('alarm-status'),btn=$('enable-alarm-btn');
+  if(!('Notification' in window)){ s.textContent='⚠️ Tarayıcınız bildirimleri desteklemiyor.'; return; }
+  if(notifPerm==='granted'){ s.textContent='✅ Alarmlar aktif — her vakitten 20 dakika önce bildirim (İmsak & Sabah hariç).'; btn.classList.remove('show'); }
+  else if(notifPerm==='denied'){ s.textContent='🚫 Bildirim izni reddedildi. Tarayıcı ayarlarından izin verin.'; btn.classList.remove('show'); }
+  else{ s.textContent='Namaz vakti hatırlatıcısı için bildirim iznine ihtiyaç var.'; btn.classList.add('show'); }
+}
+
+function scheduleAlarms(){
+  if(notifPerm!=='granted') return;
+  clearScheduledAlarms();
+  const now=new Date();
+  PRAYERS.forEach(p=>{
+    if(!p.alarm) return;
+    const ts=todayTimes[p.key]; if(!ts) return;
+    const [h,m]=ts.split(':').map(Number);
+    const pDate=new Date(); pDate.setHours(h,m,0,0);
+    const alarmDate=new Date(pDate-20*60*1000);
+    const ms=alarmDate-now;
+    if(ms>0){
+      const id=setTimeout(()=>{
+        try{ new Notification(`🕌 ${p.tr} Vakti Yaklaşıyor`,{ body:`${p.tr} namazı saat ${ts}'de. (${CITIES[activeCity].label}) — 20 dakika kaldı.`, tag:p.key }); }catch(_){}
+        playBeep();
+      },ms);
+      scheduledAlarms.push(id);
+    }
+  });
+}
+
+function playBeep(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type='sine'; osc.frequency.setValueAtTime(528,ctx.currentTime);
+    gain.gain.setValueAtTime(0.22,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+1.8);
+    osc.start(ctx.currentTime); osc.stop(ctx.currentTime+1.8);
+  }catch(_){}
+}
+
+function clearScheduledAlarms(){ scheduledAlarms.forEach(id=>clearTimeout(id)); scheduledAlarms=[]; }
+
+function scheduleNextDayRefresh(){
+  const now=new Date(),midnight=new Date();
+  midnight.setHours(24,0,30,0);
+  setTimeout(()=>{ localStorage.removeItem(`namaz_${activeCity}_${todayString()}`); location.reload(); },midnight-now);
+}
+
+function showToast(msg,ms=2400){
+  const t=$('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),ms);
+}
+
+function renderError(){
+  $('prayer-grid').innerHTML=`<div style="padding:36px;text-align:center;color:#7aad90;font-size:14px;line-height:1.7">⚠️ Vakitler yüklenemedi.<br><small style="opacity:.7">İnternet bağlantınızı kontrol edip Yenile butonuna basın.</small></div>`;
+  showToast('⚠️ Veri alınamadı',3500);
+}
+</script>
+</body>
+</html>
